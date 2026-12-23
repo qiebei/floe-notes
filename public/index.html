@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17665f"><title>Floe — Notebook</title>
+<link rel="manifest" href="app.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+</head><body data-pane="list">
+<nav>
+<header><img src="icon.svg" alt="">Floe</header>
+<button id="new" class="primary"><i data-icon="plus"></i>New note</button>
+<div id="folders"></div>
+<hr><h3>Tags</h3><div id="tags"></div>
+<footer><button id="settings"><i data-icon="settings"></i>Settings</button>
+<button id="connection"><i data-icon="cloud"></i><span id="network">Local only</span></button></footer>
+</nav>
+<aside><header><button class="mobile" data-pane="nav" aria-label="Navigation"><i data-icon="menu"></i></button><h1 id="heading">All notes</h1><button id="sort" title="Change sort order" aria-label="Change sort order"><i data-icon="sort"></i></button></header>
+<label class="search"><i data-icon="search"></i><span>Search notes</span><input type="search" id="query" aria-label="Search notes"></label>
+<button id="today" hidden>Write for today</button><div id="list"></div>
+<button class="mobile primary" id="add">New note</button></aside>
+<main>
+<header><button class="mobile" data-pane="list" aria-label="Back to notes"><i data-icon="back"></i></button>
+<span id="state"></span><div class="actions" id="actions">
+<button id="edit"><i data-icon="edit"></i>Edit</button><button id="preview"><i data-icon="eye"></i>Preview</button>
+<button id="attach" title="Attach image" aria-label="Attach image"><i data-icon="image"></i></button>
+<button id="pin" aria-label="Pin note"><i data-icon="pin"></i></button>
+<button id="more" aria-label="More options"><i data-icon="more"></i></button></div>
+<div id="menu" hidden><button id="convert"></button><button id="single">Download Markdown</button><button id="resolve">Resolve conflict</button><button id="remove">Delete note</button></div>
+</header>
+<section id="paper"><article>
+<h1 id="titleText"></h1><label id="titleLabel" for="title">Title</label><input id="title" aria-label="Note title">
+<div id="meta"></div><input type="date" id="date" aria-label="Diary date">
+<div id="render"></div><label id="bodyLabel" for="body">Markdown</label><textarea id="body" aria-label="Write Markdown" spellcheck="true"></textarea>
+</article></section>
+<footer id="stats"></footer>
+</main>
+<dialog><form method="dialog"><button aria-label="Close">×</button></form>
+<h2>Settings</h2><h3>Sync</h3>
+<p>Connecting uploads this notebook, including examples. The server can read synced notes.</p>
+<form id="account">
+<label>Server URL<input id="url" type="url" required></label>
+<label>Username<input id="user" required autocomplete="username"></label>
+<label>Password · 8 characters minimum<input type="password" id="password" required minlength="8" autocomplete="current-password"></label>
+<button class="primary" value="login">Log in</button><button value="register">Register</button></form>
+<div id="connected"><p id="who"></p><button id="sync">Sync now</button><button id="disconnect">Disconnect</button></div>
+<p id="message" role="status"></p><hr>
+<h3>Import and export</h3>
+<button id="import">Import JSON or Markdown</button><button id="json">Export JSON with images</button><button id="md">Export combined Markdown</button>
+<hr><button id="examples">Remove sample notes</button>
+</dialog>
+<input type="file" id="files" multiple accept=".md,.json" hidden><input type="file" id="image" accept="image/*" hidden>
+<script type="module" src="app.js"></script></body></html>
