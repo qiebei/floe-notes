@@ -1,0 +1,12 @@
+services:
+  floe:
+    build: .
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      ALLOW_REGISTRATION: "${ALLOW_REGISTRATION:-true}"
+    volumes:
+      - floe-data:/data
+    restart: unless-stopped
+volumes:
+  floe-data:
