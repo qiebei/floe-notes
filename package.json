@@ -1,0 +1,5 @@
+{
+  "name":"floe-notes","version":"0.1.0","type":"module","license":"MIT",
+  "engines":{"node":">=22.13"},
+  "scripts":{"test":"node --test","start":"node server/index.js"}
+}
